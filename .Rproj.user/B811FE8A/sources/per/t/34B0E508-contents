@@ -1,0 +1,131 @@
+---
+title: "Lectura y escritura"
+---
+
+Importación de librerías
+
+```{r, message=FALSE}
+library(openxlsx) # Datos de Excel
+library(raster)   # Datos raster
+library(sf)       # Datos vectoriales
+```
+
+## 1. Archivos CSV
+
+### a. Importación de archivos CSV
+
+```{r}
+data_CSV <- read.csv(file = 'data/iris.csv',
+                     sep = ',')
+head(data_CSV, 3)
+```
+
+```{r}
+class(data_CSV)
+```
+
+### b. Exportación de archivos CSV
+
+```{r, eval=FALSE}
+write.csv(x = data_CSV,
+          file = 'data_CSV.csv',
+          row.names = FALSE) 
+```
+
+## 2. Archivos TXT
+
+### a. Importación de archivos TXT
+
+La función **read.table** de R puede leer tanto archivos CSV como TXT.
+
+```{r}
+data_TXT <- read.table(file = 'data/iris.txt',
+                       sep = ',',
+                       header = TRUE)
+head(data_TXT, 3)
+```
+
+```{r}
+class(data_TXT)
+```
+
+### b. Exportación de archivos TXT
+
+```{r, eval=FALSE}
+write.table(x = data_TXT,
+            file = 'data_TXT.txt',
+            sep = ',',
+            row.names = FALSE)
+```
+
+## 3. Archivos de Excel
+
+### a. Importación de archivos Excel
+
+Los archivos de Excel se leen por medio de la librería **openxlsx**
+
+```{r}
+data_XLSX <- read.xlsx(xlsxFile = 'data/iris.xlsx')
+head(data_XLSX, 3)
+```
+
+```{r}
+class(data_XLSX)
+```
+
+### b. Exportación de archivos Excel
+
+```{r, eval=FALSE}
+write.xlsx(x = df_XLSX,
+           file = "data_XLSX.xlsx")
+```
+
+## 4. Archivos raster
+
+### a. Importación de archivos raster
+
+Los archivos raster se pueden leer por medio de la libreria **raster**
+
+```{r}
+data_Raster <- raster(x = 'data/PERU_dem.tif')
+data_Raster
+```
+
+```{r}
+plot(data_Raster, 
+     main="DEM Peru")
+```
+
+### b. Exportación de archivos raster
+
+```{r, eval=FALSE}
+writeRaster(x = data_Raster,
+            filename = "dem.tif")
+```
+
+## 5. Archivos vectoriales
+
+### a. Importación de archivos vectoriales
+
+```{r}
+data_SHP <- read_sf(dsn = 'data/SHP/Departamentos_Peru.shp')
+head(data_SHP, n=3)
+```
+
+```{r}
+plot(st_geometry(data_SHP), 
+     col = rainbow(24),
+     border="black",
+     lwd=0.1,
+     bg = "skyblue",
+     axes=TRUE,
+     main="Mapa del Perú")
+```
+
+### b. Exportación de archivos vectoriales
+
+```{r, eval=FALSE}
+st_write(obj = data_SHP,
+         dsn = "data_SHP.shp",
+         driver = "ESRI Shapefile")
+```

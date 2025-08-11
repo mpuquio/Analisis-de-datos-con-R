@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: docs
+
+execute:
+    warning: false
+
+website:
+  title: "ANALISIS DE DATOS CON R"
+  sidebar:
+    style: "docked"
+    search: false
+    contents:
+        - 1_Lectura_Escritura.qmd
+        - 2_Dataframe.qmd
+  back-to-top-navigation: true
+  page-footer: 
+    center: "© 2025 Miguel Puquio" 
+    background: light
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+editor: visual
+

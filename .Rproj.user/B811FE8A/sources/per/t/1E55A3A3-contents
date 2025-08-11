@@ -1,0 +1,216 @@
+---
+title: "Dataframe"
+---
+
+## 1. Creación de dataframe
+
+Creación de un dataframe a partir de vectores.
+
+```{r}
+# Creacion de vectores
+nombres <- c("Ana", "Beatriz", " Carmen", " Diana")
+edad <- c(22, 26, 20, 23)
+estatura <- c(1.64, 1.65, 1.61, 1.66)
+soltera <- c(F, F, T, F)
+```
+
+```{r}
+# Creacion de dataframe
+df <- data.frame(nombres, edad, estatura, soltera)
+df
+```
+
+```{r}
+class(df)
+```
+
+Importación desde un paquete de R.
+
+```{r}
+df_iris <- iris
+head(df_iris, 3)
+```
+
+## 2. Selección de elementos
+
+### a. Seleccionar filas
+
+Seleccionar 1 fila
+
+```{r}
+fila1 <- df_iris[5, ]
+fila1
+```
+
+Seleccionar varias filas consecutivas
+
+```{r}
+fila2 <- df_iris[10:15, ]
+fila2
+```
+
+Seleccionar filas intercaladas
+
+```{r}
+fila3 <- df_iris[c(5,10,15,20,25), ]
+fila3
+```
+
+### b. Seleccionar columnas
+
+Seleccionar 1 columna
+
+```{r}
+col1 <- df_iris[3]
+head(col1, n=3)
+```
+
+Seleccionar varias columnas consecutivas
+
+```{r}
+col2 <- df_iris[3:5]
+head(col2, n=3)
+```
+
+Seleccionar columnas intercaladas
+
+```{r}
+col3 <- df_iris[c(1,3,5)]
+head(col3, n=3)
+```
+
+Seleccionar todas las columnas excepto un grupo determinado
+
+```{r}
+# Todas las columnas menos la columna 3 y 4
+col4 <- df_iris[-c(3,4)]
+head(col4, n=3)
+```
+
+Seleccionar filas y columnas
+
+```{r}
+# Columnas 1, 2 y 5 /  Filas 25 a la 30
+col5 <- df_iris[c(25:30),c(1,2,5)]
+col5
+```
+
+## 3. Extracción de información
+
+Número de columnas
+
+```{r}
+ncol(df_iris)
+```
+
+Número de filas
+
+```{r}
+nrow(df_iris)
+```
+
+Nombres de las columnas
+
+```{r}
+colnames(df_iris)
+```
+
+Nombres de las filas
+
+```{r}
+head(rownames(df_iris), n=10)
+```
+
+Resumen estadístico
+
+```{r}
+summary(df_iris)
+```
+
+## 4. Modificacion de filas y columnas
+
+```{r}
+df
+```
+
+### a. Agregar columnas
+
+Agregar una nueva columna al final
+
+```{r}
+# Nueva columna
+peso_kg <- c(62, 58, 59, 65)
+```
+
+```{r}
+df$peso <- peso_kg
+df
+```
+
+### b. Cambiar posiciones de las columnas
+
+```{r}
+df <- df[c(1,5,2,3,4)]
+df
+```
+
+### c. Eliminar columnas
+
+```{r}
+# Eliminar columna 2 y 4
+df <- df[-c(2,4)]
+df
+```
+
+### d. Agregar filas
+
+```{r}
+# Nueva fila
+fila <- list("Elena", 25, TRUE)
+```
+
+```{r}
+df <- rbind(df, fila)
+df
+```
+
+### e. Cambiar posición de filas
+
+```{r}
+df <- df[c(5,4,3,2,1),]
+df
+```
+
+### f. Eliminar filas
+
+```{r}
+# Eliminar fila 2 y 5
+df <- df[-c(2,5),]
+df
+```
+
+## 5. Modificación de valores
+
+Modificar los valores de una columna
+
+```{r}
+# Modificar los valores de la columna EDAD
+df$edad <- c(23,28,24)
+df
+```
+
+Modificar los valores de una fila
+
+```{r}
+# Modificar los valores de la fila 2
+df[2,] <- list("Clara", 22, FALSE)
+df
+```
+
+Modificar los valores de una celda
+
+```{r}
+# Modificar la fila 3 y columna 1
+df[3,1] <- "Blanca"
+df
+```
