@@ -10,5 +10,11 @@
   },
   "index.qmd": {
     "index.html": "ce4f7388"
+  },
+  "3_Libreria_ggplot.qmd": {
+    "3_Libreria_ggplot.html": "cc417a41"
+  },
+  "4_Tipos_graficos.qmd": {
+    "4_Tipos_graficos.html": "9f32f79f"
   }
 }

@@ -1,11 +1,11 @@
 {
-    "rmdVisualMode": "false",
+    "rmdVisualMode": "true",
     "rmdVisualWrapConfigured": "true",
     "source_window_id": "",
     "Source": "Source",
     "docOutlineVisible": "1",
-    "cursorPosition": "191,4",
-    "scrollLine": "184",
-    "rmdVisualModeLocation": "2:0",
+    "cursorPosition": "191,0",
+    "scrollLine": "0",
+    "rmdVisualModeLocation": "28:4718.93310546875",
     "rmdVisualCollapsedChunks": ""
 }

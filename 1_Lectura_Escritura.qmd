@@ -32,6 +32,12 @@ write.csv(x = data_CSV,
           row.names = FALSE) 
 ```
 
+```{r}
+write.csv(x = data_CSV,
+          file = 'data_CSV.csv',
+          row.names = FALSE) 
+```
+
 ## 2. Archivos TXT
 
 ### a. Importación de archivos TXT
@@ -76,7 +82,7 @@ class(data_XLSX)
 ### b. Exportación de archivos Excel
 
 ```{r, eval=FALSE}
-write.xlsx(x = df_XLSX,
+write.xlsx(x = data_XLSX,
            file = "data_XLSX.xlsx")
 ```
 

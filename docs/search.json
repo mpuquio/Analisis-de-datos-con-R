@@ -7,12 +7,57 @@
     "text": "Esta página contiene un resumen de los conceptos básicos para analizar los datos con R.\n\n\n\n Back to top"
   },
   {
+    "objectID": "4_Tipos_graficos.html",
+    "href": "4_Tipos_graficos.html",
+    "title": "Tipos de gráficos",
+    "section": "",
+    "text": "Las gráficas que se usen va a depender de los tipos de variables (numéricas o categóricas) que deseemos representar. Las más usadas son:\nImportación de librerias\nlibrary(ggplot2)\nImportar dataset\ndf &lt;- read.csv(file = 'data/df_random.csv', sep = ',')\nhead(df, 3)\n\n  col1 col2 col3 col4   col5    col6\n1 19.9 19.6 18.2 1976 Tipo 3 Clase C\n2 20.2 20.3 18.6 1977 Tipo 1 Clase A\n3 20.2 19.4 18.4 1978 Tipo 2 Clase D",
+    "crumbs": [
+      "Gráficos",
+      "Tipos de gráficos"
+    ]
+  },
+  {
+    "objectID": "4_Tipos_graficos.html#datos-numéricos",
+    "href": "4_Tipos_graficos.html#datos-numéricos",
+    "title": "Tipos de gráficos",
+    "section": "1. Datos numéricos",
+    "text": "1. Datos numéricos\n\na. Histogramas\nEl histograma nos muestra la distribucion de los datos de una variable numérica agrupados en rangos equidistantes.\nPor ejemplo, para el atributo col1:\n\nhead(df[1], n=3)\n\n  col1\n1 19.9\n2 20.2\n3 20.2\n\n\n\nggplot() +\n  geom_histogram(data = df,\n                 aes(x = col1),\n                 binwidth = 1,\n                 color = \"black\")\n\n\n\n\n\n\n\n\nLa orientación de la barras se cambia a horizontal agregando la capa coord_flip()\n\nggplot() +\n  geom_histogram(data = df,\n                 aes(x = col1),\n                 binwidth = 1,\n                 color = \"black\") +\n  coord_flip()\n\n\n\n\n\n\n\n\n\n\nb. Lineas\nEl gráfico de Linea nos ayuda a ver la variación de un dato a lo largo del tiempo.\nPor ejemplo, para los atributo col1 y col4:\n\nhead(df[c(1,4)], n=3)\n\n  col1 col4\n1 19.9 1976\n2 20.2 1977\n3 20.2 1978\n\n\n\nggplot() +\n  geom_line(data = df,\n            aes(x = col4, y = col1))\n\n\n\n\n\n\n\n\nPersonalizando el tipo de linea\n\nggplot() +\n  geom_line(data = df,\n            aes(x = col4, y = col1),\n            color = \"blue\",\n            lwd = 0.8,\n            arrow=arrow())\n\n\n\n\n\n\n\n\nPodemos agregar más variables continuas (col1, col2, col3) para compararlas entre si:\n\nhead(df[c(1,2,3,4)], n=3)\n\n  col1 col2 col3 col4\n1 19.9 19.6 18.2 1976\n2 20.2 20.3 18.6 1977\n3 20.2 19.4 18.4 1978\n\n\n\nggplot() +\n  geom_line(data = df,\n            aes(x = col4, y = col1),\n            color = \"blue\") +\n  geom_line(data = df,\n            aes(x = col4, y = col2),\n            color = \"green\") +            \n  geom_line(data = df,\n            aes(x = col4, y = col3),\n            color = \"red\")\n\n\n\n\n\n\n\n\n\n\nc. Dispersión\nLas gráficas de dispersión permiten comparar dos variables numéricas para visualizar algun tipo de correlación entre ellas.\n\nhead(df[c(1,2)], n=3)\n\n  col1 col2\n1 19.9 19.6\n2 20.2 20.3\n3 20.2 19.4\n\n\n\nggplot() +\n  geom_point(data = df,\n             aes(x = col1, y = col2))\n\n\n\n\n\n\n\n\nAgregando una linea para observar la tendencia entre las variables.\n\nggplot(data = df, aes(x = col1, y = col2)) +\n  geom_point() +\n  geom_smooth(method = \"lm\", color =\"red\",formula =  y ~ x)",
+    "crumbs": [
+      "Gráficos",
+      "Tipos de gráficos"
+    ]
+  },
+  {
+    "objectID": "4_Tipos_graficos.html#datos-categóricos",
+    "href": "4_Tipos_graficos.html#datos-categóricos",
+    "title": "Tipos de gráficos",
+    "section": "2. Datos categóricos",
+    "text": "2. Datos categóricos\n\na. Barras\nLa gráfica de barras nos muestra la frecuencia con que se presentan los elementos de una variable categórica.\nPara una variable categórica:\n\nhead(df[6], n=3)\n\n     col6\n1 Clase C\n2 Clase A\n3 Clase D\n\n\n\nggplot() +\n  geom_bar(data = df,\n           aes(x = col6, fill = col6))\n\n\n\n\n\n\n\n\nPara dos variables categóricas:\n\nhead(df[c(5,6)], n=3)\n\n    col5    col6\n1 Tipo 3 Clase C\n2 Tipo 1 Clase A\n3 Tipo 2 Clase D\n\n\n\nggplot() +\n  geom_bar(data = df,\n           aes(x = col6, fill = col5))\n\n\n\n\n\n\n\n\nPodemos separar ambas categorías para que se muestren en columnas independientes.\n\nggplot() +\n  geom_bar(data = df,\n           aes(x = col6, fill = col5),\n           position = \"dodge\")\n\n\n\n\n\n\n\n\nSi se quiere mostrar el valor de la cuenta en cada colunma, se tiene que modificar el dataframe.\n\n# Extraer variables categoricas\ndf2 &lt;- df[6]\n\n# Conteo de elementos\ndf2 &lt;- as.data.frame(table(df2))\ndf2\n\n     col6 Freq\n1 Clase A   16\n2 Clase B   12\n3 Clase C    9\n4 Clase D   13\n\n\n\nggplot(data = df2, aes(x = col6, y = Freq, fill = col6)) +\n  geom_bar(stat=\"identity\") +\n  geom_text(aes(x = col6, y = Freq, label = Freq),\n            position = position_stack(vjust = 0.5),\n            size = 4)\n\n\n\n\n\n\n\n\nLo mismo para dos variables categoricas.\n\n# Extraer variables categoricas\ndf2 &lt;- df[c(6,5)]\n\n# Conteo de elementos\ndf2 &lt;- as.data.frame(table(df2))\nhead(df2, n=3)\n\n     col6   col5 Freq\n1 Clase A Tipo 1    5\n2 Clase B Tipo 1    7\n3 Clase C Tipo 1    3\n\n\n\nggplot(data = df2, aes(fill = col5, x = col6, y = Freq)) +\n  geom_bar(stat=\"identity\") +\n  geom_text(aes(x = col6, y = Freq, label = Freq),\n            position = position_stack(vjust = 0.5),\n            size = 4)\n\n\n\n\n\n\n\n\n\n\nb. Pie\nUn diagrama tipo Pie es una forma alternativa del diagrama de barras para una variable categórica.\n\n# Extraer la variable categorica\ndf2 &lt;- df[6]\n\n# Conteo de elementos\ndf2 &lt;- as.data.frame(table(df2))\ndf2\n\n     col6 Freq\n1 Clase A   16\n2 Clase B   12\n3 Clase C    9\n4 Clase D   13\n\n\n\nggplot(df2, aes(x = Freq, y = \"\", fill = col6)) +\n  geom_col(color = \"black\") +\n  coord_polar(theta = \"x\") +\n  geom_text(aes(label = Freq),\n            position = position_stack(vjust = 0.5)) +\n  theme_void()",
+    "crumbs": [
+      "Gráficos",
+      "Tipos de gráficos"
+    ]
+  },
+  {
+    "objectID": "4_Tipos_graficos.html#datos-mixtos",
+    "href": "4_Tipos_graficos.html#datos-mixtos",
+    "title": "Tipos de gráficos",
+    "section": "3. Datos mixtos",
+    "text": "3. Datos mixtos\n\na. Boxplot\nEl diagrama de caja o Boxplot muestra como estan distribuidos los datos numéricos a traves de la interpretacion de 5 parámetros estadísticos:\n\nValor mínimo\nPrimer quartil\nMediana\nTercer quartil\nValor máximo\n\nPor ejemplo, para el atributo col1\n\nhead(df[1], n=3)\n\n  col1\n1 19.9\n2 20.2\n3 20.2\n\n\nSus estadisticas seran:\n\nsummary(df$col1)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  17.90   18.93   19.70   19.75   20.20   22.40 \n\n\n\nValor mínimo: 17.9\nPrimer quartil: 18.93\nMediana: 19.70\nTercer quartil: 20.20\nValor máximo: 22.40\n\n\nggplot() +\n  geom_boxplot(data = df, aes(y = col1))\n\n\n\n\n\n\n\n\nLa gráfica anterior se interpreta del siguiente modo:\n\nlbl &lt;- data.frame(stat_x = c(0.2, 0.2, 0.2, 0.2, 0.2),\n                  stat_y = c(17.9, 18.93, 19.70, 20.20, 22.40),\n                  stat_lbl = c(\"Mínimo = 17.9\", \"1er quartil = 18.93\",\n                               \"Mediana = 19.7\", \"3er Quartil = 20.20\",\n                               \"Máximo = 22.40\"))\n\nggplot() +\n  geom_boxplot(data = df, aes(y = col1)) +\n  geom_jitter(data = df,\n              aes(x = 0, y = col1),\n              color = 'green') +\n  geom_label(data = lbl,\n             aes(x = stat_x, y = stat_y, label = stat_lbl),\n             size = 4,\n             color = \"blue\",\n             fontface = \"bold\",\n             fill = \"white\")\n\n\n\n\n\n\n\n\nEl Boxplot para cada clase será:\n\nhead(df[c(1,6)], n=3)\n\n  col1    col6\n1 19.9 Clase C\n2 20.2 Clase A\n3 20.2 Clase D\n\n\n\nggplot() +\n  geom_boxplot(data = df,\n               aes(x = col6, y = col1, fill = col6))\n\n\n\n\n\n\n\n\n\nggplot() +\n  geom_boxplot(data = df,\n               aes(x = col6, y = col1, fill = col6)) +\n  geom_jitter(data = df,\n              aes(x = col6, y = col1),\n              width = 0.2,\n              color = 'blue')\n\n\n\n\n\n\n\n\n\n\nb. Violin\nEn el gráfico tipo Violin (similar al Boxplot) se representan parámetros estadísticos en función de la variación del ancho de sus bordes.\n\nhead(df[c(6,1)], n=3)\n\n     col6 col1\n1 Clase C 19.9\n2 Clase A 20.2\n3 Clase D 20.2\n\n\n\nggplot() +\n  geom_violin(data = df,\n              aes(x = col6, y = col1, fill = col6))\n\n\n\n\n\n\n\n\n\nggplot() +\n  geom_violin(data = df,\n              aes(x = col6, y = col1, fill = col6)) +\n  geom_jitter(data = df,\n              aes(x = col6, y = col1),\n              width = 0.2,\n              color = 'blue')\n\n\n\n\n\n\n\n\n\n\nc. Barras\nLa gráfica de barras tambien puede emplearse para conocer la distribucion de los elementos de una variable numérica respecto a una categórica.\nPor ejemplo, la variable numérica col1 esta presente en las diferentes clases de col6\n\nhead(df[c(6, 1)], n=3)\n\n     col6 col1\n1 Clase C 19.9\n2 Clase A 20.2\n3 Clase D 20.2\n\n\nAntes de generar el gráfico se realiza un conteo de col1 por cada clase del col6\n\ndf2 &lt;- df[c(6, 1)]\ndf2 &lt;- aggregate(col1 ~ col6, df2, sum)\ndf2\n\n     col6  col1\n1 Clase A 309.2\n2 Clase B 234.8\n3 Clase C 179.8\n4 Clase D 263.6\n\n\n\nggplot(data = df2, aes(x = col6, y = col1, fill = col6)) +\n  geom_bar(stat = \"identity\") +\n  geom_text(aes(x = col6, y = col1, label = col1),\n            position = position_stack(vjust = 0.5),\n            size = 4)\n\n\n\n\n\n\n\n\nTambien se puede realizar el conteo respecto a dos variables categóricas.\n\nhead(df[c(5, 6, 1)], n=3)\n\n    col5    col6 col1\n1 Tipo 3 Clase C 19.9\n2 Tipo 1 Clase A 20.2\n3 Tipo 2 Clase D 20.2\n\n\n\n# Extraer la variable categorica\ndf2 &lt;- df[c(5, 6, 1)]\ndf2 &lt;- aggregate(col1 ~ ., df2, sum)\nhead(df2, n=3)\n\n    col5    col6  col1\n1 Tipo 1 Clase A  99.1\n2 Tipo 2 Clase A 116.8\n3 Tipo 3 Clase A  93.3\n\n\n\nggplot(data = df2, aes(x = col6, y = col1, fill = col5)) +\n  geom_bar(stat = \"identity\") +\n  geom_text(aes(x = col6, y = col1, label = col1),\n            position = position_stack(vjust = 0.5),\n            size = 4)",
+    "crumbs": [
+      "Gráficos",
+      "Tipos de gráficos"
+    ]
+  },
+  {
     "objectID": "2_Dataframe.html",
     "href": "2_Dataframe.html",
     "title": "Dataframe",
     "section": "",
-    "text": "Creación de un dataframe a partir de vectores.\n\n# Creacion de vectores\nnombres &lt;- c(\"Ana\", \"Beatriz\", \" Carmen\", \" Diana\")\nedad &lt;- c(22, 26, 20, 23)\nestatura &lt;- c(1.64, 1.65, 1.61, 1.66)\nsoltera &lt;- c(F, F, T, F)\n\n\n# Creacion de dataframe\ndf &lt;- data.frame(nombres, edad, estatura, soltera)\ndf\n\n  nombres edad estatura soltera\n1     Ana   22     1.64   FALSE\n2 Beatriz   26     1.65   FALSE\n3  Carmen   20     1.61    TRUE\n4   Diana   23     1.66   FALSE\n\n\n\nclass(df)\n\n[1] \"data.frame\"\n\n\nImportación desde un paquete de R.\n\ndf_iris &lt;- iris\nhead(df_iris, 3)\n\n  Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n1          5.1         3.5          1.4         0.2  setosa\n2          4.9         3.0          1.4         0.2  setosa\n3          4.7         3.2          1.3         0.2  setosa",
+    "text": "Creación de un dataframe a partir de vectores.\n\n# Creacion de vectores\nv1 &lt;- c(\"Ana\", \"Beatriz\", \"Carmen\", \"Diana\", \"Elena\",\n        \"Fabiana\", \"Gabriela\", \"Helga\", \"Ingrid\", \"Jacinta\")\nv2 &lt;- c(22, 26, 20, 23, 19, 24, 22, 25, 20, 28)\nv3 &lt;- c(1.64, 1.65, 1.61, 1.66, 1.59, 1.67, 1.72, 1.68, 1.62, 1.70)\nv4 &lt;- c(F, F, T, F, T, T, F, F, T, F)\n\n\n# Creacion de dataframe\ndf &lt;- data.frame(Nombres = v1,\n                 Edad = v2,\n                 Estatura = v3,\n                 Soltera = v4)\nhead(df, n=3)\n\n  Nombres Edad Estatura Soltera\n1     Ana   22     1.64   FALSE\n2 Beatriz   26     1.65   FALSE\n3  Carmen   20     1.61    TRUE\n\n\n\nclass(df)\n\n[1] \"data.frame\"",
     "crumbs": [
+      "Básico",
       "Dataframe"
     ]
   },
@@ -21,8 +66,9 @@
     "href": "2_Dataframe.html#creación-de-dataframe",
     "title": "Dataframe",
     "section": "",
-    "text": "Creación de un dataframe a partir de vectores.\n\n# Creacion de vectores\nnombres &lt;- c(\"Ana\", \"Beatriz\", \" Carmen\", \" Diana\")\nedad &lt;- c(22, 26, 20, 23)\nestatura &lt;- c(1.64, 1.65, 1.61, 1.66)\nsoltera &lt;- c(F, F, T, F)\n\n\n# Creacion de dataframe\ndf &lt;- data.frame(nombres, edad, estatura, soltera)\ndf\n\n  nombres edad estatura soltera\n1     Ana   22     1.64   FALSE\n2 Beatriz   26     1.65   FALSE\n3  Carmen   20     1.61    TRUE\n4   Diana   23     1.66   FALSE\n\n\n\nclass(df)\n\n[1] \"data.frame\"\n\n\nImportación desde un paquete de R.\n\ndf_iris &lt;- iris\nhead(df_iris, 3)\n\n  Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n1          5.1         3.5          1.4         0.2  setosa\n2          4.9         3.0          1.4         0.2  setosa\n3          4.7         3.2          1.3         0.2  setosa",
+    "text": "Creación de un dataframe a partir de vectores.\n\n# Creacion de vectores\nv1 &lt;- c(\"Ana\", \"Beatriz\", \"Carmen\", \"Diana\", \"Elena\",\n        \"Fabiana\", \"Gabriela\", \"Helga\", \"Ingrid\", \"Jacinta\")\nv2 &lt;- c(22, 26, 20, 23, 19, 24, 22, 25, 20, 28)\nv3 &lt;- c(1.64, 1.65, 1.61, 1.66, 1.59, 1.67, 1.72, 1.68, 1.62, 1.70)\nv4 &lt;- c(F, F, T, F, T, T, F, F, T, F)\n\n\n# Creacion de dataframe\ndf &lt;- data.frame(Nombres = v1,\n                 Edad = v2,\n                 Estatura = v3,\n                 Soltera = v4)\nhead(df, n=3)\n\n  Nombres Edad Estatura Soltera\n1     Ana   22     1.64   FALSE\n2 Beatriz   26     1.65   FALSE\n3  Carmen   20     1.61    TRUE\n\n\n\nclass(df)\n\n[1] \"data.frame\"",
     "crumbs": [
+      "Básico",
       "Dataframe"
     ]
   },
@@ -31,8 +77,9 @@
     "href": "2_Dataframe.html#selección-de-elementos",
     "title": "Dataframe",
     "section": "2. Selección de elementos",
-    "text": "2. Selección de elementos\n\na. Seleccionar filas\nSeleccionar 1 fila\n\nfila1 &lt;- df_iris[5, ]\nfila1\n\n  Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n5            5         3.6          1.4         0.2  setosa\n\n\nSeleccionar varias filas consecutivas\n\nfila2 &lt;- df_iris[10:15, ]\nfila2\n\n   Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n10          4.9         3.1          1.5         0.1  setosa\n11          5.4         3.7          1.5         0.2  setosa\n12          4.8         3.4          1.6         0.2  setosa\n13          4.8         3.0          1.4         0.1  setosa\n14          4.3         3.0          1.1         0.1  setosa\n15          5.8         4.0          1.2         0.2  setosa\n\n\nSeleccionar filas intercaladas\n\nfila3 &lt;- df_iris[c(5,10,15,20,25), ]\nfila3\n\n   Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n5           5.0         3.6          1.4         0.2  setosa\n10          4.9         3.1          1.5         0.1  setosa\n15          5.8         4.0          1.2         0.2  setosa\n20          5.1         3.8          1.5         0.3  setosa\n25          4.8         3.4          1.9         0.2  setosa\n\n\n\n\nb. Seleccionar columnas\nSeleccionar 1 columna\n\ncol1 &lt;- df_iris[3]\nhead(col1, n=3)\n\n  Petal.Length\n1          1.4\n2          1.4\n3          1.3\n\n\nSeleccionar varias columnas consecutivas\n\ncol2 &lt;- df_iris[3:5]\nhead(col2, n=3)\n\n  Petal.Length Petal.Width Species\n1          1.4         0.2  setosa\n2          1.4         0.2  setosa\n3          1.3         0.2  setosa\n\n\nSeleccionar columnas intercaladas\n\ncol3 &lt;- df_iris[c(1,3,5)]\nhead(col3, n=3)\n\n  Sepal.Length Petal.Length Species\n1          5.1          1.4  setosa\n2          4.9          1.4  setosa\n3          4.7          1.3  setosa\n\n\nSeleccionar todas las columnas excepto un grupo determinado\n\n# Todas las columnas menos la columna 3 y 4\ncol4 &lt;- df_iris[-c(3,4)]\nhead(col4, n=3)\n\n  Sepal.Length Sepal.Width Species\n1          5.1         3.5  setosa\n2          4.9         3.0  setosa\n3          4.7         3.2  setosa\n\n\nSeleccionar filas y columnas\n\n# Columnas 1, 2 y 5 /  Filas 25 a la 30\ncol5 &lt;- df_iris[c(25:30),c(1,2,5)]\ncol5\n\n   Sepal.Length Sepal.Width Species\n25          4.8         3.4  setosa\n26          5.0         3.0  setosa\n27          5.0         3.4  setosa\n28          5.2         3.5  setosa\n29          5.2         3.4  setosa\n30          4.7         3.2  setosa",
+    "text": "2. Selección de elementos\n\na. Seleccionar filas\nSeleccionar 1 fila\n\ndf[2, ]\n\n  Nombres Edad Estatura Soltera\n2 Beatriz   26     1.65   FALSE\n\n\nSeleccionar varias filas consecutivas\n\ndf[3:5, ]\n\n  Nombres Edad Estatura Soltera\n3  Carmen   20     1.61    TRUE\n4   Diana   23     1.66   FALSE\n5   Elena   19     1.59    TRUE\n\n\nSeleccionar filas intercaladas\n\ndf[c(3,7,10,5), ]\n\n    Nombres Edad Estatura Soltera\n3    Carmen   20     1.61    TRUE\n7  Gabriela   22     1.72   FALSE\n10  Jacinta   28     1.70   FALSE\n5     Elena   19     1.59    TRUE\n\n\n\n\nb. Seleccionar columnas\nSeleccionar 1 columna\n\ncol1 &lt;- df[2]\nhead(col1, n=3)\n\n  Edad\n1   22\n2   26\n3   20\n\n\nSeleccionar las primeras N filas\n\n# Seleccionar las primeras 3 filas\nhead(df, n=3)\n\n  Nombres Edad Estatura Soltera\n1     Ana   22     1.64   FALSE\n2 Beatriz   26     1.65   FALSE\n3  Carmen   20     1.61    TRUE\n\n\nSeleccionar las últimas N filas\n\n# Seleccionar las ultimas  3 filas\ntail(df, n=3)\n\n   Nombres Edad Estatura Soltera\n8    Helga   25     1.68   FALSE\n9   Ingrid   20     1.62    TRUE\n10 Jacinta   28     1.70   FALSE\n\n\nSeleccionar varias columnas consecutivas\n\ncol2 &lt;- df[2:4]\nhead(col2, n=3)\n\n  Edad Estatura Soltera\n1   22     1.64   FALSE\n2   26     1.65   FALSE\n3   20     1.61    TRUE\n\n\nSeleccionar columnas intercaladas\n\ncol3 &lt;- df[c(3,2,1)]\nhead(col3, n=3)\n\n  Estatura Edad Nombres\n1     1.64   22     Ana\n2     1.65   26 Beatriz\n3     1.61   20  Carmen\n\n\nSeleccionar todas las columnas excepto un grupo determinado\n\n# Todas las columnas menos la columna 3 y 4\ncol4 &lt;- df[-c(3,4)]\nhead(col4, n=3)\n\n  Nombres Edad\n1     Ana   22\n2 Beatriz   26\n3  Carmen   20\n\n\nSeleccionar filas y columnas\n\n# Filas 4 a la 7 / Columnas 1, 2 y 4\ncol5 &lt;- df[c(4:7),c(1,2,4)]\ncol5\n\n   Nombres Edad Soltera\n4    Diana   23   FALSE\n5    Elena   19    TRUE\n6  Fabiana   24    TRUE\n7 Gabriela   22   FALSE",
     "crumbs": [
+      "Básico",
       "Dataframe"
     ]
   },
@@ -41,8 +88,9 @@
     "href": "2_Dataframe.html#extracción-de-información",
     "title": "Dataframe",
     "section": "3. Extracción de información",
-    "text": "3. Extracción de información\nNúmero de columnas\n\nncol(df_iris)\n\n[1] 5\n\n\nNúmero de filas\n\nnrow(df_iris)\n\n[1] 150\n\n\nNombres de las columnas\n\ncolnames(df_iris)\n\n[1] \"Sepal.Length\" \"Sepal.Width\"  \"Petal.Length\" \"Petal.Width\"  \"Species\"     \n\n\nNombres de las filas\n\nhead(rownames(df_iris), n=10)\n\n [1] \"1\"  \"2\"  \"3\"  \"4\"  \"5\"  \"6\"  \"7\"  \"8\"  \"9\"  \"10\"\n\n\nResumen estadístico\n\nsummary(df_iris)\n\n  Sepal.Length    Sepal.Width     Petal.Length    Petal.Width   \n Min.   :4.300   Min.   :2.000   Min.   :1.000   Min.   :0.100  \n 1st Qu.:5.100   1st Qu.:2.800   1st Qu.:1.600   1st Qu.:0.300  \n Median :5.800   Median :3.000   Median :4.350   Median :1.300  \n Mean   :5.843   Mean   :3.057   Mean   :3.758   Mean   :1.199  \n 3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:5.100   3rd Qu.:1.800  \n Max.   :7.900   Max.   :4.400   Max.   :6.900   Max.   :2.500  \n       Species  \n setosa    :50  \n versicolor:50  \n virginica :50",
+    "text": "3. Extracción de información\nNúmero de columnas\n\nncol(df)\n\n[1] 4\n\n\nNúmero de filas\n\nnrow(df)\n\n[1] 10\n\n\nDimension: Filas - Columnas\n\ndim(df)\n\n[1] 10  4\n\n\nNombres de las columnas\n\ncolnames(df)\n\n[1] \"Nombres\"  \"Edad\"     \"Estatura\" \"Soltera\" \n\n\nNombres de las filas\n\nhead(rownames(df), n=5)\n\n[1] \"1\" \"2\" \"3\" \"4\" \"5\"\n\n\nResumen estadístico\n\nsummary(df)\n\n   Nombres               Edad          Estatura      Soltera       \n Length:10          Min.   :19.00   Min.   :1.590   Mode :logical  \n Class :character   1st Qu.:20.50   1st Qu.:1.625   FALSE:6        \n Mode  :character   Median :22.50   Median :1.655   TRUE :4        \n                    Mean   :22.90   Mean   :1.654                  \n                    3rd Qu.:24.75   3rd Qu.:1.677                  \n                    Max.   :28.00   Max.   :1.720",
     "crumbs": [
+      "Básico",
       "Dataframe"
     ]
   },
@@ -51,8 +99,9 @@
     "href": "2_Dataframe.html#modificacion-de-filas-y-columnas",
     "title": "Dataframe",
     "section": "4. Modificacion de filas y columnas",
-    "text": "4. Modificacion de filas y columnas\n\ndf\n\n  nombres edad estatura soltera\n1     Ana   22     1.64   FALSE\n2 Beatriz   26     1.65   FALSE\n3  Carmen   20     1.61    TRUE\n4   Diana   23     1.66   FALSE\n\n\n\na. Agregar columnas\nAgregar una nueva columna al final\n\n# Nueva columna\npeso_kg &lt;- c(62, 58, 59, 65)\n\n\ndf$peso &lt;- peso_kg\ndf\n\n  nombres edad estatura soltera peso\n1     Ana   22     1.64   FALSE   62\n2 Beatriz   26     1.65   FALSE   58\n3  Carmen   20     1.61    TRUE   59\n4   Diana   23     1.66   FALSE   65\n\n\n\n\nb. Cambiar posiciones de las columnas\n\ndf &lt;- df[c(1,5,2,3,4)]\ndf\n\n  nombres peso edad estatura soltera\n1     Ana   62   22     1.64   FALSE\n2 Beatriz   58   26     1.65   FALSE\n3  Carmen   59   20     1.61    TRUE\n4   Diana   65   23     1.66   FALSE\n\n\n\n\nc. Eliminar columnas\n\n# Eliminar columna 2 y 4\ndf &lt;- df[-c(2,4)]\ndf\n\n  nombres edad soltera\n1     Ana   22   FALSE\n2 Beatriz   26   FALSE\n3  Carmen   20    TRUE\n4   Diana   23   FALSE\n\n\n\n\nd. Agregar filas\n\n# Nueva fila\nfila &lt;- list(\"Elena\", 25, TRUE)\n\n\ndf &lt;- rbind(df, fila)\ndf\n\n  nombres edad soltera\n1     Ana   22   FALSE\n2 Beatriz   26   FALSE\n3  Carmen   20    TRUE\n4   Diana   23   FALSE\n5   Elena   25    TRUE\n\n\n\n\ne. Cambiar posición de filas\n\ndf &lt;- df[c(5,4,3,2,1),]\ndf\n\n  nombres edad soltera\n5   Elena   25    TRUE\n4   Diana   23   FALSE\n3  Carmen   20    TRUE\n2 Beatriz   26   FALSE\n1     Ana   22   FALSE\n\n\n\n\nf. Eliminar filas\n\n# Eliminar fila 2 y 5\ndf &lt;- df[-c(2,5),]\ndf\n\n  nombres edad soltera\n5   Elena   25    TRUE\n3  Carmen   20    TRUE\n2 Beatriz   26   FALSE",
+    "text": "4. Modificacion de filas y columnas\n\ndf\n\n    Nombres Edad Estatura Soltera\n1       Ana   22     1.64   FALSE\n2   Beatriz   26     1.65   FALSE\n3    Carmen   20     1.61    TRUE\n4     Diana   23     1.66   FALSE\n5     Elena   19     1.59    TRUE\n6   Fabiana   24     1.67    TRUE\n7  Gabriela   22     1.72   FALSE\n8     Helga   25     1.68   FALSE\n9    Ingrid   20     1.62    TRUE\n10  Jacinta   28     1.70   FALSE\n\n\n\na. Agregar columnas\nAgregar una nueva columna al final\n\n# Nueva columna\nv5 &lt;- c(62.4, 58.9, 59.2, 65.4, 67.6, 64.3, 66.2, 65.4, 63.7, 69.5)\n\n\ndf$Peso &lt;- v5\nhead(df, n=3)\n\n  Nombres Edad Estatura Soltera Peso\n1     Ana   22     1.64   FALSE 62.4\n2 Beatriz   26     1.65   FALSE 58.9\n3  Carmen   20     1.61    TRUE 59.2\n\n\n\n\nb. Cambiar posiciones de las columnas\n\ndf &lt;- df[c(1,5,2,3,4)]\nhead(df, n=3)\n\n  Nombres Peso Edad Estatura Soltera\n1     Ana 62.4   22     1.64   FALSE\n2 Beatriz 58.9   26     1.65   FALSE\n3  Carmen 59.2   20     1.61    TRUE\n\n\n\n\nc. Eliminar columnas\n\n# Eliminar columna 2 y 4\ndf &lt;- df[-c(2,4)]\nhead(df, n=3)\n\n  Nombres Edad Soltera\n1     Ana   22   FALSE\n2 Beatriz   26   FALSE\n3  Carmen   20    TRUE\n\n\n\n\nd. Agregar filas\n\n# Nueva fila\nfila &lt;- list(\"Karen\", 25, TRUE)\n\n\ndf &lt;- rbind(df, fila)\ntail(df, n=3)\n\n   Nombres Edad Soltera\n9   Ingrid   20    TRUE\n10 Jacinta   28   FALSE\n11   Karen   25    TRUE\n\n\n\n\ne. Cambiar posición de filas\n\ndf &lt;- df[c(5,4,3,2,1),]\ndf\n\n  Nombres Edad Soltera\n5   Elena   19    TRUE\n4   Diana   23   FALSE\n3  Carmen   20    TRUE\n2 Beatriz   26   FALSE\n1     Ana   22   FALSE\n\n\n\n\nf. Eliminar filas\n\n# Eliminar fila 2 y 5\ndf &lt;- df[-c(2,5),]\ndf\n\n  Nombres Edad Soltera\n5   Elena   19    TRUE\n3  Carmen   20    TRUE\n2 Beatriz   26   FALSE",
     "crumbs": [
+      "Básico",
       "Dataframe"
     ]
   },
@@ -61,8 +110,20 @@
     "href": "2_Dataframe.html#modificación-de-valores",
     "title": "Dataframe",
     "section": "5. Modificación de valores",
-    "text": "5. Modificación de valores\nModificar los valores de una columna\n\n# Modificar los valores de la columna EDAD\ndf$edad &lt;- c(23,28,24)\ndf\n\n  nombres edad soltera\n5   Elena   23    TRUE\n3  Carmen   28    TRUE\n2 Beatriz   24   FALSE\n\n\nModificar los valores de una fila\n\n# Modificar los valores de la fila 2\ndf[2,] &lt;- list(\"Clara\", 22, FALSE)\ndf\n\n  nombres edad soltera\n5   Elena   23    TRUE\n3   Clara   22   FALSE\n2 Beatriz   24   FALSE\n\n\nModificar los valores de una celda\n\n# Modificar la fila 3 y columna 1\ndf[3,1] &lt;- \"Blanca\"\ndf\n\n  nombres edad soltera\n5   Elena   23    TRUE\n3   Clara   22   FALSE\n2  Blanca   24   FALSE",
+    "text": "5. Modificación de valores\nModificar los valores de una columna\n\n# Modificar los valores de la columna EDAD\ndf$edad &lt;- c(23,28,24)\ndf\n\n  Nombres Edad Soltera edad\n5   Elena   19    TRUE   23\n3  Carmen   20    TRUE   28\n2 Beatriz   26   FALSE   24\n\n\nModificar los valores de una fila\n\n# Modificar los valores de la fila 2\ndf[2,] &lt;- list(\"Clara\", 22, FALSE)\ndf\n\n  Nombres Edad Soltera  edad\n5   Elena   19    TRUE    23\n3   Clara   22   FALSE Clara\n2 Beatriz   26   FALSE    24\n\n\nModificar los valores de una celda\n\n# Modificar la fila 3 y columna 1\ndf[3,1] &lt;- \"Blanca\"\ndf\n\n  Nombres Edad Soltera  edad\n5   Elena   19    TRUE    23\n3   Clara   22   FALSE Clara\n2  Blanca   26   FALSE    24",
     "crumbs": [
+      "Básico",
+      "Dataframe"
+    ]
+  },
+  {
+    "objectID": "2_Dataframe.html#dataset",
+    "href": "2_Dataframe.html#dataset",
+    "title": "Dataframe",
+    "section": "6. Dataset",
+    "text": "6. Dataset\n\na. Importar datasets bases de R\nEn R existen un conjunto de pequeños datasets que pueden ser usados para practicar. Por ejemplo tenemos:\n\niris\nmtcars\nUSArrests\nCO2\nquakes\n\n\nhead(iris, n=3)\n\n  Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n1          5.1         3.5          1.4         0.2  setosa\n2          4.9         3.0          1.4         0.2  setosa\n3          4.7         3.2          1.3         0.2  setosa\n\n\n\ndim(iris)\n\n[1] 150   5\n\n\n\nsummary(iris)\n\n  Sepal.Length    Sepal.Width     Petal.Length    Petal.Width   \n Min.   :4.300   Min.   :2.000   Min.   :1.000   Min.   :0.100  \n 1st Qu.:5.100   1st Qu.:2.800   1st Qu.:1.600   1st Qu.:0.300  \n Median :5.800   Median :3.000   Median :4.350   Median :1.300  \n Mean   :5.843   Mean   :3.057   Mean   :3.758   Mean   :1.199  \n 3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:5.100   3rd Qu.:1.800  \n Max.   :7.900   Max.   :4.400   Max.   :6.900   Max.   :2.500  \n       Species  \n setosa    :50  \n versicolor:50  \n virginica :50  \n                \n                \n                \n\n\n\n\nb. Crear dataset aleatorio\nImportación de libreria\n\nlibrary(MASS)\n\nCrear dos variables correlacionadas con el paquete MASS\n\ncol_corr &lt;- mvrnorm(n = 50,\n                    mu = c(20, 20),\n                    Sigma = matrix(c(1, 0.4, 0.4, 1), 2, 2))\ndf_corr &lt;- round(data.frame(col_corr), 1)\nnames(df_corr) &lt;- c(\"col1\", \"col2\")\n\nCrear variables aleatorias de tipo numérico y categórico.\n\nclase1 &lt;- c(\"Tipo 1\", \"Tipo 2\", \"Tipo 3\")\nclase2 &lt;- c(\"Clase A\", \"Clase B\", \"Clase C\", \"Clase D\")\n\ncol3 &lt;- round(seq(50)/10 + rnorm(50, mean = 18, sd = 0.2),1)\ncol4 &lt;- seq(from = 1976, to = 2025)\ncol5 &lt;- sample(clase1, size=50, replace= TRUE, prob= NULL)\ncol6 &lt;- sample(clase2, size=50, replace= TRUE, prob= NULL)\n\nCrear el dataset completo\n\ndf_random &lt;- data.frame(df_corr, col3, col4, col5, col6)\nhead(df_random, n=5)\n\n  col1 col2 col3 col4   col5    col6\n1 18.5 17.7 18.2 1976 Tipo 3 Clase C\n2 20.2 19.8 17.9 1977 Tipo 1 Clase C\n3 19.5 20.2 18.0 1978 Tipo 1 Clase B\n4 20.9 18.9 18.5 1979 Tipo 2 Clase D\n5 17.5 17.2 18.5 1980 Tipo 3 Clase A\n\n\nExportar dataset\n\nwrite.csv(x = df_random,\n          file = 'df_random.csv',\n          row.names = FALSE)",
+    "crumbs": [
+      "Básico",
       "Dataframe"
     ]
   },
@@ -73,6 +134,7 @@
     "section": "",
     "text": "Importación de librerías\nlibrary(openxlsx) # Datos de Excel\nlibrary(raster)   # Datos raster\nlibrary(sf)       # Datos vectoriales",
     "crumbs": [
+      "Básico",
       "Lectura y escritura"
     ]
   },
@@ -81,8 +143,9 @@
     "href": "1_Lectura_Escritura.html#archivos-csv",
     "title": "Lectura y escritura",
     "section": "1. Archivos CSV",
-    "text": "1. Archivos CSV\n\na. Importación de archivos CSV\n\ndata_CSV &lt;- read.csv(file = 'data/iris.csv',\n                     sep = ',')\nhead(data_CSV, 3)\n\n  SepalLength SepalWidth PetalLength PetalWidth        Name\n1         5.1        3.5         1.4        0.2 Iris-setosa\n2         4.9        3.0         1.4        0.2 Iris-setosa\n3         4.7        3.2         1.3        0.2 Iris-setosa\n\n\n\nclass(data_CSV)\n\n[1] \"data.frame\"\n\n\n\n\nb. Exportación de archivos CSV\n\nwrite.csv(x = data_CSV,\n          file = 'data_CSV.csv',\n          row.names = FALSE)",
+    "text": "1. Archivos CSV\n\na. Importación de archivos CSV\n\ndata_CSV &lt;- read.csv(file = 'data/iris.csv',\n                     sep = ',')\nhead(data_CSV, 3)\n\n  SepalLength SepalWidth PetalLength PetalWidth        Name\n1         5.1        3.5         1.4        0.2 Iris-setosa\n2         4.9        3.0         1.4        0.2 Iris-setosa\n3         4.7        3.2         1.3        0.2 Iris-setosa\n\n\n\nclass(data_CSV)\n\n[1] \"data.frame\"\n\n\n\n\nb. Exportación de archivos CSV\n\nwrite.csv(x = data_CSV,\n          file = 'data_CSV.csv',\n          row.names = FALSE) \n\n\nwrite.csv(x = data_CSV,\n          file = 'data_CSV.csv',\n          row.names = FALSE)",
     "crumbs": [
+      "Básico",
       "Lectura y escritura"
     ]
   },
@@ -93,6 +156,7 @@
     "section": "2. Archivos TXT",
     "text": "2. Archivos TXT\n\na. Importación de archivos TXT\nLa función read.table de R puede leer tanto archivos CSV como TXT.\n\ndata_TXT &lt;- read.table(file = 'data/iris.txt',\n                       sep = ',',\n                       header = TRUE)\nhead(data_TXT, 3)\n\n  SepalLength SepalWidth PetalLength PetalWidth        Name\n1         5.1        3.5         1.4        0.2 Iris-setosa\n2         4.9        3.0         1.4        0.2 Iris-setosa\n3         4.7        3.2         1.3        0.2 Iris-setosa\n\n\n\nclass(data_TXT)\n\n[1] \"data.frame\"\n\n\n\n\nb. Exportación de archivos TXT\n\nwrite.table(x = data_TXT,\n            file = 'data_TXT.txt',\n            sep = ',',\n            row.names = FALSE)",
     "crumbs": [
+      "Básico",
       "Lectura y escritura"
     ]
   },
@@ -101,8 +165,9 @@
     "href": "1_Lectura_Escritura.html#archivos-de-excel",
     "title": "Lectura y escritura",
     "section": "3. Archivos de Excel",
-    "text": "3. Archivos de Excel\n\na. Importación de archivos Excel\nLos archivos de Excel se leen por medio de la librería openxlsx\n\ndata_XLSX &lt;- read.xlsx(xlsxFile = 'data/iris.xlsx')\nhead(data_XLSX, 3)\n\n  SepalLength SepalWidth PetalLength PetalWidth        Name\n1         5.1        3.5         1.4        0.2 Iris-setosa\n2         4.9        3.0         1.4        0.2 Iris-setosa\n3         4.7        3.2         1.3        0.2 Iris-setosa\n\n\n\nclass(data_XLSX)\n\n[1] \"data.frame\"\n\n\n\n\nb. Exportación de archivos Excel\n\nwrite.xlsx(x = df_XLSX,\n           file = \"data_XLSX.xlsx\")",
+    "text": "3. Archivos de Excel\n\na. Importación de archivos Excel\nLos archivos de Excel se leen por medio de la librería openxlsx\n\ndata_XLSX &lt;- read.xlsx(xlsxFile = 'data/iris.xlsx')\nhead(data_XLSX, 3)\n\n  SepalLength SepalWidth PetalLength PetalWidth        Name\n1         5.1        3.5         1.4        0.2 Iris-setosa\n2         4.9        3.0         1.4        0.2 Iris-setosa\n3         4.7        3.2         1.3        0.2 Iris-setosa\n\n\n\nclass(data_XLSX)\n\n[1] \"data.frame\"\n\n\n\n\nb. Exportación de archivos Excel\n\nwrite.xlsx(x = data_XLSX,\n           file = \"data_XLSX.xlsx\")",
     "crumbs": [
+      "Básico",
       "Lectura y escritura"
     ]
   },
@@ -113,6 +178,7 @@
     "section": "4. Archivos raster",
     "text": "4. Archivos raster\n\na. Importación de archivos raster\nLos archivos raster se pueden leer por medio de la libreria raster\n\ndata_Raster &lt;- raster(x = 'data/PERU_dem.tif')\ndata_Raster\n\nclass      : RasterLayer \ndimensions : 2232, 1560, 3481920  (nrow, ncol, ncell)\nresolution : 0.008333333, 0.008333333  (x, y)\nextent     : -81.5, -68.5, -18.5, 0.1  (xmin, xmax, ymin, ymax)\ncrs        : +proj=longlat +datum=WGS84 +no_defs \nsource     : PERU_dem.tif \nnames      : PERU_dem \nvalues     : -25, 6547  (min, max)\n\n\n\nplot(data_Raster, \n     main=\"DEM Peru\")\n\n\n\n\n\n\n\n\n\n\nb. Exportación de archivos raster\n\nwriteRaster(x = data_Raster,\n            filename = \"dem.tif\")",
     "crumbs": [
+      "Básico",
       "Lectura y escritura"
     ]
   },
@@ -123,7 +189,30 @@
     "section": "5. Archivos vectoriales",
     "text": "5. Archivos vectoriales\n\na. Importación de archivos vectoriales\n\ndata_SHP &lt;- read_sf(dsn = 'data/SHP/Departamentos_Peru.shp')\nhead(data_SHP, n=3)\n\nSimple feature collection with 3 features and 9 fields\nGeometry type: MULTIPOLYGON\nDimension:     XY\nBounding box:  xmin: -78.71218 ymin: -14.84273 xmax: -72.0512 ymax: -2.986125\nGeodetic CRS:  WGS 84\n# A tibble: 3 × 10\n  CCDD  NOMBDEP  POBTOTAL DENSIDAD POBMASCU POBFEMEN POBURBANA POBRURAL\n  &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;\n1 01    AMAZONAS   417365    1980.   211439   205926    205980   211385\n2 02    ANCASH    1139115    7396.   565184   573931    806068   333047\n3 03    APURIMAC   424259    2696.   211338   212921    243350   180909\n# ℹ 2 more variables: EDAD_PROME &lt;dbl&gt;, geometry &lt;MULTIPOLYGON [°]&gt;\n\n\n\nplot(st_geometry(data_SHP), \n     col = rainbow(24),\n     border=\"black\",\n     lwd=0.1,\n     bg = \"skyblue\",\n     axes=TRUE,\n     main=\"Mapa del Perú\")\n\n\n\n\n\n\n\n\n\n\nb. Exportación de archivos vectoriales\n\nst_write(obj = data_SHP,\n         dsn = \"data_SHP.shp\",\n         driver = \"ESRI Shapefile\")",
     "crumbs": [
+      "Básico",
       "Lectura y escritura"
+    ]
+  },
+  {
+    "objectID": "3_Libreria_ggplot.html",
+    "href": "3_Libreria_ggplot.html",
+    "title": "Libreria GGPLOT",
+    "section": "",
+    "text": "Importación de librerias\nlibrary(dplyr)\nlibrary(ggplot2)\nImportar dataset\ndf &lt;- read.csv(file = 'data/df_random.csv', sep = ',')\nhead(df, 3)\n\n  col1 col2 col3 col4   col5    col6\n1 19.9 19.6 18.2 1976 Tipo 3 Clase C\n2 20.2 20.3 18.6 1977 Tipo 1 Clase A\n3 20.2 19.4 18.4 1978 Tipo 2 Clase D",
+    "crumbs": [
+      "Gráficos",
+      "Libreria GGPLOT"
+    ]
+  },
+  {
+    "objectID": "3_Libreria_ggplot.html#capas-de-ggplot",
+    "href": "3_Libreria_ggplot.html#capas-de-ggplot",
+    "title": "Libreria GGPLOT",
+    "section": "Capas de GGPLOT",
+    "text": "Capas de GGPLOT\nLa libreria ggplot permite generar gráficos por medio de niveles o capas que se van creando unas tras otra según sean requeridas. Las capas mas importantes son:\n\nData\nAesthetics\nGeometries\nFacets\nTheme\n\n\n1. GGPLOT - Data\nLa primera capa data inserta el dataframe en el objeto ggplot.\n\nggplot(df)\n\n\n\n\n\n\n\n\n\n\n2. GGPLOT - Aesthetic\nLa capa aesthetic permite configurar las variables que iran en los ejes X e Y asi como su apariencia.\n\nggplot(df, aes(x = col1, y = col2))\n\n\n\n\n\n\n\n\n\n\n3. GGPLOT - Geometries\nLa capa geometries muestra la forma en que se representara la información según el tipo dato utilizado (numerico o categorico). La configuración de esta capa modifica la apariencia general de los datos.\nLas geometrias más usadas son:\n\ngeom_point()\ngeom_histogram()\ngeom_bar()\ngeom_line()\ngeom_boxplot()\ngeom_violin()\n\n\nggplot(df, aes(x = col1, y = col2)) +\n  geom_point()\n\n\n\n\n\n\n\n\nEstas son las 3 mínimas capas necesarias para representar la información. Para un mejor orden, la capa geometria puede contener a las otras dos capas anteriores, aunque en algunos casos sera necesario colocarlo dentro del argumento ggplot().\n\nggplot() +\n  geom_point(data = df, aes(x = col1, y = col2))\n\n\n\n\n\n\n\n\nModificando la apariencia por medio de la capa geom\n\nggplot() +\n  geom_point(data = df,\n             aes(x = col1, y = col2),\n             color = \"blue\",\n             shape = 19)\n\n\n\n\n\n\n\n\nModificando la apariencia por medio de la capa aes\n\nggplot() +\n  geom_point(data = df,\n             aes(x = col1, y = col2, color = col5, shape = col5))\n\n\n\n\n\n\n\n\n\n\n4. GGPLOT - Facets\nLa capa facets permite agrupar los datos en gráficas independientes según su categoria.\n\nggplot() +\n  geom_point(data = df,\n             aes(x = col1, y = col2, color = col6, shape = col6)) +\n  facet_wrap(~ df$col6)\n\n\n\n\n\n\n\n\n\n\n5. GGPLOT - Theme\nLa capa theme modifica la apariencia de la gráfica. Por ejemplo:\n\ntheme_minimal()\ntheme_gray()\ntheme_dark()\ntheme_void()\ntheme_classic()\n\n\nggplot() +\n  geom_point(data = df,\n             aes(x = col1, y = col2, color = col6, shape = col6)) +\n  facet_wrap(~ df$col6) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nTambien se puede modificar los elementos del gráfico, como el título, ejes y leyenda con la capa labs.\n\nggplot() +\n  geom_point(data = df,\n             aes(x = col1, y = col2, color = col5)) +\n  theme(plot.title = element_text(color = \"blue\", size = 13, face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(size = 8, hjust = 0.5),\n        plot.caption = element_text(face = \"italic\", hjust = 0),\n        axis.title.x = element_text(size = 10, face = \"bold\"),\n        axis.title.y = element_text(size = 10, face = \"bold\"),\n        legend.position = c(0.9, 0.25)) +\n  labs(title = \"Titulo del diagrama\",\n       subtitle = \"Subtitulo del diagrama\",\n       caption = \"Descripcion\",\n       color = \"Leyenda\",\n       x = \"Eje X\",\n       y = \"Eje Y\")",
+    "crumbs": [
+      "Gráficos",
+      "Libreria GGPLOT"
     ]
   },
   {

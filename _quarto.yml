@@ -11,8 +11,16 @@ website:
     style: "docked"
     search: false
     contents:
-        - 1_Lectura_Escritura.qmd
-        - 2_Dataframe.qmd
+        - section: "Básico"
+          contents:
+            - 1_Lectura_Escritura.qmd
+            - 2_Dataframe.qmd
+        - section: "Gráficos"
+          contents:
+            - 3_Libreria_ggplot.qmd
+            - 4_Tipos_graficos.qmd   
+            
+          
   back-to-top-navigation: true
   page-footer: 
     center: "© 2025 Miguel Puquio" 
